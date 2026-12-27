@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/charmbracelet/lipgloss"
+	"github.com/muesli/reflow/wordwrap"
 	"github.com/ppp16bit/subnetting/internal/network"
 )
 
@@ -67,11 +68,9 @@ func compactLearningSteps(styles styleSet, r *network.SubnetInfo, info network.L
 }
 
 func learningStep(styles styleSet, number int, label, value string) string {
-	return lipgloss.JoinVertical(
-		lipgloss.Left,
-		styles.stepStyle.Render(fmt.Sprintf("STEP %d · %s", number, label)),
-		styles.statValueStyle.Render(value),
-	)
+	// Join without padding: trailing spaces would wrap onto blank lines.
+	return styles.stepStyle.Render(fmt.Sprintf("STEP %d · %s", number, label)) + "\n" +
+		styles.statValueStyle.Render(value)
 }
 
 func learningLine(styles styleSet, number int, label, value string) string {
@@ -100,11 +99,12 @@ func renderLearning(styles styleSet, n *network.NetworkInfo, width int, compact,
 	if n.IPv4 != nil {
 		return renderIPv4Learning(styles, n.IPv4, width, compact)
 	}
+	inner := max(1, width-styles.resultPanelStyle.GetHorizontalFrameSize())
 	bits := n.Prefix.Bits()
 	rows := []string{
 		styles.eyebrowStyle.Render("LEARNING · IPv6"),
 		learningStep(styles, 1, "Prefix", fmt.Sprintf("%d network bits; %d remaining address bits", bits, 128-bits)),
-		learningStep(styles, 2, "Masking", "Keep the prefix bits; set every remaining bit to zero."),
+		learningStep(styles, 2, "Masking", wordwrap.String("Keep the prefix bits; set every remaining bit to zero.", inner)),
 		learningStep(styles, 3, "Network", n.Prefix.String()),
 		learningStep(styles, 4, "Address count", fmt.Sprintf("2^%d = %s", 128-bits, formatDecimal(n.AddressCount().String()))),
 		styles.hintStyle.Render("The range includes both endpoints. IPv6 has no broadcast. Total addresses is not a count of assignable hosts."),
@@ -113,5 +113,5 @@ func renderLearning(styles styleSet, n *network.NetworkInfo, width int, compact,
 		rows = append(rows, learningStep(styles, 5, "Expanded address", n.Input.StringExpanded()),
 			learningStep(styles, 6, "Expanded network", fmt.Sprintf("%s/%d", n.First.StringExpanded(), bits)))
 	}
-	return renderFrame(styles.resultPanelStyle, width, lipgloss.JoinVertical(lipgloss.Left, rows...))
+	return renderFrame(styles.resultPanelStyle, width, wordwrap.String(strings.Join(rows, "\n"), inner))
 }

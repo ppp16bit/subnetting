@@ -2,15 +2,34 @@ package cli
 
 import (
 	"fmt"
+	"io"
 	"math/big"
 	"net/netip"
+	"os"
 	"strconv"
 	"strings"
 
 	"github.com/ppp16bit/subnetting/internal/network"
+	"github.com/ppp16bit/subnetting/internal/ui"
+	"golang.org/x/term"
 )
 
-func calculateOutput(o options) (string, error) {
+// reportWidth returns the width for styled output, or false for plain text.
+func reportWidth(o options, stdout io.Writer) (int, bool) {
+	const fallback = 80
+	if o.plain {
+		return 0, false
+	}
+	if file, ok := stdout.(*os.File); ok && term.IsTerminal(int(file.Fd())) {
+		if width, _, err := term.GetSize(int(file.Fd())); err == nil && width > 0 {
+			return width, true
+		}
+		return fallback, true
+	}
+	return fallback, o.colorMode == ui.ColorAlways
+}
+
+func calculateOutput(o options, stdout io.Writer) (string, error) {
 	n, err := network.ParseNetwork(o.network)
 	if err != nil {
 		return "", err
@@ -20,6 +39,24 @@ func calculateOutput(o options) (string, error) {
 			return a.StringExpanded()
 		}
 		return a.String()
+	}
+	var split *network.Split
+	var page []netip.Prefix
+	if o.split != "" {
+		bits, err := strconv.Atoi(strings.TrimPrefix(o.split, "/"))
+		if err != nil {
+			return "", fmt.Errorf("invalid child prefix %q", o.split)
+		}
+		if split, err = network.NewSplit(n.Prefix, bits); err != nil {
+			return "", err
+		}
+		if page, err = split.Page(o.offset, o.limit); err != nil {
+			return "", err
+		}
+	}
+	if width, ok := reportWidth(o, stdout); ok {
+		report := ui.Report{Network: n, Split: split, Offset: o.offset, Page: page, Address: address}
+		return report.Render(stdout, o.colorMode, width), nil
 	}
 	prefix := func(p netip.Prefix) string { return fmt.Sprintf("%s/%d", address(p.Addr()), p.Bits()) }
 	var out strings.Builder
@@ -43,19 +80,7 @@ func calculateOutput(o options) (string, error) {
 		row("Last address", address(n.Last))
 		row("Total addresses", n.AddressCount().String())
 	}
-	if o.split != "" {
-		bits, err := strconv.Atoi(strings.TrimPrefix(o.split, "/"))
-		if err != nil {
-			return "", fmt.Errorf("invalid child prefix %q", o.split)
-		}
-		split, err := network.NewSplit(n.Prefix, bits)
-		if err != nil {
-			return "", err
-		}
-		page, err := split.Page(o.offset, o.limit)
-		if err != nil {
-			return "", err
-		}
+	if split != nil {
 		out.WriteByte('\n')
 		row("Total subnets", split.Count().String())
 		row("Addresses per subnet", split.AddressesPerSubnet().String())

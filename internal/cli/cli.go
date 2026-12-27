@@ -22,11 +22,13 @@ type options struct {
 	offset    *big.Int
 	limit     int
 	paging    bool
+	plain     bool
+	noMotion  bool
 }
 
 func Run(args []string) int { return run(args, os.Stdout, os.Stderr, ui.Run) }
 
-func run(args []string, stdout, stderr io.Writer, startUI func(ui.ColorMode) error) int {
+func run(args []string, stdout, stderr io.Writer, startUI func(ui.Config) error) int {
 	options, err := parseArgs(args)
 	if err != nil {
 		return argumentError(stderr, err)
@@ -39,7 +41,7 @@ func run(args []string, stdout, stderr io.Writer, startUI func(ui.ColorMode) err
 		return 0
 	}
 	if options.network != "" {
-		output, err := calculateOutput(options)
+		output, err := calculateOutput(options, stdout)
 		if err != nil {
 			return argumentError(stderr, err)
 		}
@@ -49,7 +51,7 @@ func run(args []string, stdout, stderr io.Writer, startUI func(ui.ColorMode) err
 		}
 		return 0
 	}
-	if err := startUI(options.colorMode); err != nil {
+	if err := startUI(ui.Config{Color: options.colorMode, Motion: !options.noMotion}); err != nil {
 		fmt.Fprintf(stderr, "Fatal error: %v\n", err)
 		return 1
 	}
@@ -72,6 +74,12 @@ func parseArgs(args []string) (options, error) {
 			continue
 		case "--expanded":
 			o.expanded = true
+			continue
+		case "--plain":
+			o.plain = true
+			continue
+		case "--no-motion":
+			o.noMotion = true
 			continue
 		}
 		if strings.HasPrefix(arg, "--") {
@@ -120,7 +128,7 @@ func parseArgs(args []string) (options, error) {
 		}
 	}
 	if !o.help {
-		if o.network == "" && (o.expanded || o.split != "" || o.paging) {
+		if o.network == "" && (o.expanded || o.plain || o.split != "" || o.paging) {
 			return o, errors.New("calculation options require an IP/CIDR argument")
 		}
 		if o.paging && o.split == "" {
@@ -133,10 +141,13 @@ func parseArgs(args []string) (options, error) {
 const helpText = `Usage: subnetting [options] [IP/CIDR]
 
 IPv4 and IPv6 subnet calculator and learning tool.
-Without IP/CIDR, open the interactive TUI. Otherwise print network details.
+Without IP/CIDR, open the interactive TUI. Otherwise print network details:
+panels on a terminal, plain text when piped or redirected.
 
 Options:
-  --color=auto|always|never  TUI color mode (default auto)
+  --color=auto|always|never Color mode (default auto)
+  --no-motion               Start the TUI without animation
+  --plain                   Print plain text, even to a terminal
   --expanded                Expand IPv6 addresses in CLI output
   --split /PREFIX           Split into equal-size child prefixes
   --offset INTEGER          First child index, starting at 0 (default 0)

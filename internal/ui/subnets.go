@@ -15,7 +15,7 @@ const subnetPageSize = 20
 
 func (m Model) calculateSplit() Model {
 	m.split, m.splitErr, m.page = nil, nil, nil
-	if !panelEnabled(m.panels, subnetPanel) || m.result == nil {
+	if !m.visible(subnetPanel) || m.result == nil {
 		return m
 	}
 	bits, err := strconv.Atoi(strings.TrimPrefix(m.target.Value(), "/"))
