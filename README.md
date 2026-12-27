@@ -7,7 +7,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ppp16bit/subnetting/actions/workflows/ci.yml"><img src="https://github.com/ppp16bit/subnetting/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <img src="https://img.shields.io/github/go-mod/go-version/ppp16bit/subnetting?color=39c5cf" alt="Go version">
 </p>
 
