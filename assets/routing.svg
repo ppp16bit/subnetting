@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" width="900" height="350" role="img" aria-labelledby="t d">
+<title id="t">Direct and routed traffic</title>
+<desc id="d">pc1 reaches pc2 directly, and srv in another subnet through the router</desc>
+<style>
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;fill:#e6edf3}
+.dim{fill:#8b949e}.b{font-weight:700}
+@keyframes direct{0%,3.9%{opacity:0;transform:translate(150px,228px)}4.50%{opacity:1;transform:translate(150px,228px)}9.02%{opacity:1;transform:translate(150px,262px)}32.98%{opacity:1;transform:translate(330px,262px)}37.50%{opacity:1;transform:translate(330px,228px)}38.1%,100%{opacity:0;transform:translate(330px,228px)}}
+@keyframes routed{0%,47.9%{opacity:0;transform:translate(150px,228px)}48.50%{opacity:1;transform:translate(150px,228px)}50.06%{opacity:1;transform:translate(150px,262px)}54.19%{opacity:1;transform:translate(240px,262px)}60.71%{opacity:1;transform:translate(240px,120px)}70.35%{opacity:1;transform:translate(450px,120px)}72.00%{opacity:1;transform:translate(450px,84px)}73.65%{opacity:1;transform:translate(450px,120px)}83.29%{opacity:1;transform:translate(660px,120px)}89.81%{opacity:1;transform:translate(660px,262px)}93.94%{opacity:1;transform:translate(570px,262px)}95.50%{opacity:1;transform:translate(570px,228px)}96.1%,100%{opacity:0;transform:translate(570px,228px)}}
+@keyframes c1{0%,44%{opacity:1}46%,98%{opacity:0}100%{opacity:1}}@keyframes c2{0%,44%{opacity:0}46%,98%{opacity:1}100%{opacity:0}}
+@keyframes blink{50%{opacity:.15}}.led,.cur{animation:blink 1.2s steps(1) infinite}
+.go{animation:10s linear infinite;animation-delay:-0.0s}
+@media (prefers-reduced-motion:reduce){.c1{display:none}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.moving{display:none}}
+</style>
+<rect x=".5" y=".5" width="899" height="349" rx="12" fill="#0d1117" stroke="#30363d"/>
+<g stroke="#8b949e" fill="none" stroke-width="1.5"><path d="M450 84V120M240 120H660M240 120V150M660 120V150"/><path d="M150 228V262H330V228M570 228V262H750V228M240 150V262M660 150V262"/></g>
+<rect x="375" y="34" width="150" height="50" rx="8" fill="#39c5cf" fill-opacity="0.08" stroke="#39c5cf"/>
+<text x="450" y="64" font-size="15" class="b" fill="#39c5cf" style="fill:#39c5cf" text-anchor="middle">◆ ROUTER</text>
+<rect x="90" y="150" width="300" height="134" rx="8" fill="#39c5cf" fill-opacity="0.08" stroke="#39c5cf"/>
+<text x="106" y="172" font-size="13" class="b" fill="#39c5cf" style="fill:#39c5cf" >LAN 1</text>
+<text x="374" y="172" font-size="13" class="dim" text-anchor="end">192.168.1.0/26</text>
+<rect x="130" y="186" width="40" height="40" fill="#0d1117"/>
+<g stroke="#39c5cf" fill="none" stroke-width="2"><rect x="133" y="190" width="34" height="24" rx="3"/><path d="M150 214v6M141 221h18"/><path class="cur" d="M140 206h8" style="animation-delay:-0.0s"/></g>
+<rect x="114" y="233" width="72" height="18" fill="#0d1117"/><text x="150" y="246" font-size="12" class="" text-anchor="middle">pc1 .10</text>
+<rect x="310" y="186" width="40" height="40" fill="#0d1117"/>
+<g stroke="#39c5cf" fill="none" stroke-width="2"><rect x="313" y="190" width="34" height="24" rx="3"/><path d="M330 214v6M321 221h18"/><path class="cur" d="M320 206h8" style="animation-delay:-0.0s"/></g>
+<rect x="294" y="233" width="72" height="18" fill="#0d1117"/><text x="330" y="246" font-size="12" class="" text-anchor="middle">pc2 .20</text>
+<circle cx="240" cy="262" r="5" fill="#39c5cf"/>
+<text x="240" y="278" font-size="10" class="dim" text-anchor="middle">switch</text>
+<rect x="510" y="150" width="300" height="134" rx="8" fill="#56d364" fill-opacity="0.08" stroke="#56d364"/>
+<text x="526" y="172" font-size="13" class="b" fill="#56d364" style="fill:#56d364" >LAN 2</text>
+<text x="794" y="172" font-size="13" class="dim" text-anchor="end">192.168.1.64/26</text>
+<rect x="550" y="186" width="40" height="40" fill="#0d1117"/>
+<rect x="553" y="190" width="34" height="12" rx="2" fill="none" stroke="#56d364" stroke-width="2"/><circle class="led" cx="580" cy="196" r="2" fill="#56d364" style="animation-delay:0.0s"/><rect x="553" y="205" width="34" height="12" rx="2" fill="none" stroke="#56d364" stroke-width="2"/><circle class="led" cx="580" cy="211" r="2" fill="#56d364" style="animation-delay:-0.4s"/>
+<rect x="534" y="233" width="72" height="18" fill="#0d1117"/><text x="570" y="246" font-size="12" class="" text-anchor="middle">srv .70</text>
+<rect x="730" y="186" width="40" height="40" fill="#0d1117"/>
+<g stroke="#56d364" fill="none" stroke-width="2"><rect x="733" y="190" width="34" height="24" rx="3"/><path d="M750 214v6M741 221h18"/><path class="cur" d="M740 206h8" style="animation-delay:-0.0s"/></g>
+<rect x="714" y="233" width="72" height="18" fill="#0d1117"/><text x="750" y="246" font-size="12" class="" text-anchor="middle">pc3 .80</text>
+<circle cx="660" cy="262" r="5" fill="#56d364"/>
+<text x="660" y="278" font-size="10" class="dim" text-anchor="middle">switch</text>
+<circle class="go moving" r="6" fill="#56d364" style="animation-name:direct"/>
+<circle class="go moving" r="6" fill="#d2a8ff" style="animation-name:routed"/>
+<g class="go c1" style="animation-name:c1"><text x="450" y="320" font-size="15" class="b" fill="#56d364" style="fill:#56d364" text-anchor="middle">pc1 → pc2   same subnet: delivered directly</text></g>
+<g class="go c2" style="animation-name:c2"><text x="450" y="320" font-size="15" class="b" fill="#d2a8ff" style="fill:#d2a8ff" text-anchor="middle">pc1 → srv   different subnets: through the router</text></g>
+</svg>

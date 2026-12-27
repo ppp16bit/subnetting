@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" width="900" height="280" role="img" aria-labelledby="t d">
+<title id="t">Subnetting</title>
+<desc id="d">A network of drifting packets around the name Subnetting</desc>
+<style>
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;fill:#e6edf3}
+.dim{fill:#8b949e}.b{font-weight:700}
+@keyframes glow{0%,100%{opacity:.45}50%{opacity:1}}
+.n{fill:#39c5cf;animation:glow 3.6s ease-in-out infinite}
+.p{fill:#d2a8ff;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.bar{transform-origin:270px 0;animation:grow 1.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes p0{0%{transform:translate(474px,34px);opacity:0}15%,85%{opacity:1}100%{transform:translate(383px,45px);opacity:0}}
+@keyframes p1{0%{transform:translate(654px,246px);opacity:0}15%,85%{opacity:1}100%{transform:translate(700px,240px);opacity:0}}
+@keyframes p2{0%{transform:translate(333px,234px);opacity:0}15%,85%{opacity:1}100%{transform:translate(401px,234px);opacity:0}}
+@keyframes p3{0%{transform:translate(768px,30px);opacity:0}15%,85%{opacity:1}100%{transform:translate(713px,35px);opacity:0}}
+@keyframes p4{0%{transform:translate(283px,232px);opacity:0}15%,85%{opacity:1}100%{transform:translate(238px,237px);opacity:0}}
+@keyframes p5{0%{transform:translate(548px,241px);opacity:0}15%,85%{opacity:1}100%{transform:translate(605px,239px);opacity:0}}
+@keyframes p6{0%{transform:translate(798px,216px);opacity:0}15%,85%{opacity:1}100%{transform:translate(776px,165px);opacity:0}}
+@keyframes p7{0%{transform:translate(101px,214px);opacity:0}15%,85%{opacity:1}100%{transform:translate(109px,257px);opacity:0}}
+@keyframes p8{0%{transform:translate(191px,248px);opacity:0}15%,85%{opacity:1}100%{transform:translate(238px,237px);opacity:0}}
+@keyframes p9{0%{transform:translate(474px,34px);opacity:0}15%,85%{opacity:1}100%{transform:translate(540px,27px);opacity:0}}
+@keyframes p10{0%{transform:translate(861px,252px);opacity:0}15%,85%{opacity:1}100%{transform:translate(845px,202px);opacity:0}}
+@keyframes p11{0%{transform:translate(861px,252px);opacity:0}15%,85%{opacity:1}100%{transform:translate(798px,216px);opacity:0}}
+@keyframes p12{0%{transform:translate(845px,202px);opacity:0}15%,85%{opacity:1}100%{transform:translate(848px,156px);opacity:0}}
+@keyframes p13{0%{transform:translate(776px,165px);opacity:0}15%,85%{opacity:1}100%{transform:translate(848px,156px);opacity:0}}
+@keyframes p14{0%{transform:translate(101px,214px);opacity:0}15%,85%{opacity:1}100%{transform:translate(57px,251px);opacity:0}}
+@keyframes p15{0%{transform:translate(811px,132px);opacity:0}15%,85%{opacity:1}100%{transform:translate(806px,69px);opacity:0}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.moving{display:none}}
+</style>
+<rect x=".5" y=".5" width="899" height="279" rx="12" fill="#0d1117" stroke="#30363d"/>
+<g stroke="#5882dc" stroke-opacity=".45" stroke-dasharray="2 5">
+<path d="M811 132L745 113"/>
+<path d="M811 132L859 115"/>
+<path d="M811 132L845 202"/>
+<path d="M811 132L798 216"/>
+<path d="M811 132L776 165"/>
+<path d="M811 132L806 69"/>
+<path d="M811 132L848 156"/>
+<path d="M181 143L104 93"/>
+<path d="M181 143L186 78"/>
+<path d="M181 143L186 196"/>
+<path d="M181 143L136 174"/>
+<path d="M181 143L135 129"/>
+<path d="M104 93L158 24"/>
+<path d="M104 93L186 78"/>
+<path d="M104 93L50 131"/>
+<path d="M104 93L24 70"/>
+<path d="M104 93L86 171"/>
+<path d="M104 93L110 34"/>
+<path d="M104 93L136 174"/>
+<path d="M104 93L135 129"/>
+<path d="M104 93L67 67"/>
+<path d="M101 214L86 171"/>
+<path d="M101 214L186 196"/>
+<path d="M101 214L136 174"/>
+<path d="M101 214L109 257"/>
+<path d="M101 214L57 251"/>
+<path d="M101 214L42 173"/>
+<path d="M101 214L135 129"/>
+<path d="M615 30L540 27"/>
+<path d="M615 30L662 32"/>
+<path d="M861 252L845 202"/>
+<path d="M861 252L798 216"/>
+<path d="M158 24L186 78"/>
+<path d="M158 24L110 34"/>
+<path d="M474 34L383 45"/>
+<path d="M474 34L540 27"/>
+<path d="M186 78L110 34"/>
+<path d="M186 78L135 129"/>
+<path d="M50 131L24 70"/>
+<path d="M50 131L86 171"/>
+<path d="M50 131L42 173"/>
+<path d="M50 131L135 129"/>
+<path d="M50 131L67 67"/>
+<path d="M740 190L745 113"/>
+<path d="M740 190L798 216"/>
+<path d="M740 190L776 165"/>
+<path d="M740 190L700 240"/>
+<path d="M740 190L744 236"/>
+<path d="M745 113L776 165"/>
+<path d="M745 113L806 69"/>
+<path d="M745 113L768 30"/>
+<path d="M745 113L713 35"/>
+<path d="M24 70L67 67"/>
+<path d="M859 115L845 202"/>
+<path d="M859 115L806 69"/>
+<path d="M859 115L849 48"/>
+<path d="M859 115L848 156"/>
+<path d="M86 171L136 174"/>
+<path d="M86 171L109 257"/>
+<path d="M86 171L57 251"/>
+<path d="M86 171L42 173"/>
+<path d="M86 171L135 129"/>
+<path d="M845 202L798 216"/>
+<path d="M845 202L776 165"/>
+<path d="M845 202L848 156"/>
+<path d="M110 34L67 67"/>
+<path d="M186 196L136 174"/>
+<path d="M186 196L191 248"/>
+<path d="M186 196L135 129"/>
+<path d="M136 174L109 257"/>
+<path d="M136 174L135 129"/>
+<path d="M283 232L333 234"/>
+<path d="M283 232L238 237"/>
+<path d="M109 257L191 248"/>
+<path d="M109 257L57 251"/>
+<path d="M798 216L776 165"/>
+<path d="M798 216L744 236"/>
+<path d="M798 216L848 156"/>
+<path d="M654 246L700 240"/>
+<path d="M654 246L744 236"/>
+<path d="M654 246L605 239"/>
+<path d="M191 248L238 237"/>
+<path d="M776 165L744 236"/>
+<path d="M776 165L848 156"/>
+<path d="M57 251L42 173"/>
+<path d="M806 69L768 30"/>
+<path d="M806 69L849 48"/>
+<path d="M333 234L401 234"/>
+<path d="M700 240L744 236"/>
+<path d="M548 241L605 239"/>
+<path d="M548 241L470 245"/>
+<path d="M401 234L470 245"/>
+<path d="M768 30L713 35"/>
+<path d="M768 30L849 48"/>
+<path d="M135 129L67 67"/>
+<path d="M713 35L662 32"/>
+</g>
+<circle class="n" cx="811" cy="132" r="4" style="animation-delay:-0.00s"/>
+<circle class="n" cx="181" cy="143" r="3" style="animation-delay:-0.61s"/>
+<circle class="n" cx="104" cy="93" r="2.5" style="animation-delay:-1.22s"/>
+<circle class="n" cx="101" cy="214" r="2.5" style="animation-delay:-1.83s"/>
+<circle class="n" cx="615" cy="30" r="4" style="animation-delay:-2.44s"/>
+<circle class="n" cx="861" cy="252" r="4" style="animation-delay:-3.05s"/>
+<circle class="n" cx="158" cy="24" r="2.5" style="animation-delay:-0.06s"/>
+<circle class="n" cx="474" cy="34" r="2.5" style="animation-delay:-0.67s"/>
+<circle class="n" cx="186" cy="78" r="4" style="animation-delay:-1.28s"/>
+<circle class="n" cx="50" cy="131" r="3" style="animation-delay:-1.89s"/>
+<circle class="n" cx="740" cy="190" r="3" style="animation-delay:-2.50s"/>
+<circle class="n" cx="270" cy="37" r="2.5" style="animation-delay:-3.11s"/>
+<circle class="n" cx="745" cy="113" r="2.5" style="animation-delay:-0.12s"/>
+<circle class="n" cx="24" cy="70" r="2.5" style="animation-delay:-0.73s"/>
+<circle class="n" cx="859" cy="115" r="3" style="animation-delay:-1.34s"/>
+<circle class="n" cx="86" cy="171" r="4" style="animation-delay:-1.95s"/>
+<circle class="n" cx="845" cy="202" r="2.5" style="animation-delay:-2.56s"/>
+<circle class="n" cx="110" cy="34" r="2.5" style="animation-delay:-3.17s"/>
+<circle class="n" cx="186" cy="196" r="3" style="animation-delay:-0.18s"/>
+<circle class="n" cx="136" cy="174" r="3" style="animation-delay:-0.79s"/>
+<circle class="n" cx="283" cy="232" r="2.5" style="animation-delay:-1.40s"/>
+<circle class="n" cx="109" cy="257" r="4" style="animation-delay:-2.01s"/>
+<circle class="n" cx="798" cy="216" r="3" style="animation-delay:-2.62s"/>
+<circle class="n" cx="654" cy="246" r="3" style="animation-delay:-3.23s"/>
+<circle class="n" cx="191" cy="248" r="4" style="animation-delay:-0.24s"/>
+<circle class="n" cx="776" cy="165" r="3" style="animation-delay:-0.85s"/>
+<circle class="n" cx="383" cy="45" r="4" style="animation-delay:-1.46s"/>
+<circle class="n" cx="57" cy="251" r="4" style="animation-delay:-2.07s"/>
+<circle class="n" cx="806" cy="69" r="4" style="animation-delay:-2.68s"/>
+<circle class="n" cx="333" cy="234" r="3" style="animation-delay:-3.29s"/>
+<circle class="n" cx="42" cy="173" r="3" style="animation-delay:-0.30s"/>
+<circle class="n" cx="700" cy="240" r="4" style="animation-delay:-0.91s"/>
+<circle class="n" cx="548" cy="241" r="4" style="animation-delay:-1.52s"/>
+<circle class="n" cx="401" cy="234" r="2.5" style="animation-delay:-2.13s"/>
+<circle class="n" cx="768" cy="30" r="3" style="animation-delay:-2.74s"/>
+<circle class="n" cx="135" cy="129" r="4" style="animation-delay:-3.35s"/>
+<circle class="n" cx="713" cy="35" r="2.5" style="animation-delay:-0.36s"/>
+<circle class="n" cx="744" cy="236" r="2.5" style="animation-delay:-0.97s"/>
+<circle class="n" cx="540" cy="27" r="3" style="animation-delay:-1.58s"/>
+<circle class="n" cx="605" cy="239" r="2.5" style="animation-delay:-2.19s"/>
+<circle class="n" cx="849" cy="48" r="4" style="animation-delay:-2.80s"/>
+<circle class="n" cx="67" cy="67" r="3" style="animation-delay:-3.41s"/>
+<circle class="n" cx="238" cy="237" r="4" style="animation-delay:-0.42s"/>
+<circle class="n" cx="848" cy="156" r="4" style="animation-delay:-1.03s"/>
+<circle class="n" cx="662" cy="32" r="3" style="animation-delay:-1.64s"/>
+<circle class="n" cx="470" cy="245" r="3" style="animation-delay:-2.25s"/>
+<circle class="p moving" r="3" style="animation-name:p0;animation-duration:2.20s;animation-delay:-0.0s"/>
+<circle class="p moving" r="3" style="animation-name:p1;animation-duration:2.55s;animation-delay:-0.7s"/>
+<circle class="p moving" r="3" style="animation-name:p2;animation-duration:2.90s;animation-delay:-1.4s"/>
+<circle class="p moving" r="3" style="animation-name:p3;animation-duration:3.25s;animation-delay:-2.1s"/>
+<circle class="p moving" r="3" style="animation-name:p4;animation-duration:3.60s;animation-delay:-2.8s"/>
+<circle class="p moving" r="3" style="animation-name:p5;animation-duration:2.20s;animation-delay:-3.5s"/>
+<circle class="p moving" r="3" style="animation-name:p6;animation-duration:2.55s;animation-delay:-4.2s"/>
+<circle class="p moving" r="3" style="animation-name:p7;animation-duration:2.90s;animation-delay:-4.9s"/>
+<circle class="p moving" r="3" style="animation-name:p8;animation-duration:3.25s;animation-delay:-5.6s"/>
+<circle class="p moving" r="3" style="animation-name:p9;animation-duration:3.60s;animation-delay:-6.3s"/>
+<circle class="p moving" r="3" style="animation-name:p10;animation-duration:2.20s;animation-delay:-7.0s"/>
+<circle class="p moving" r="3" style="animation-name:p11;animation-duration:2.55s;animation-delay:-7.7s"/>
+<circle class="p moving" r="3" style="animation-name:p12;animation-duration:2.90s;animation-delay:-8.4s"/>
+<circle class="p moving" r="3" style="animation-name:p13;animation-duration:3.25s;animation-delay:-9.1s"/>
+<circle class="p moving" r="3" style="animation-name:p14;animation-duration:3.60s;animation-delay:-9.8s"/>
+<circle class="p moving" r="3" style="animation-name:p15;animation-duration:2.20s;animation-delay:-10.5s"/>
+<text x="450" y="128" font-size="46" class="b" letter-spacing="6" text-anchor="middle"><tspan style="fill:#39c5cf">◈</tspan> SUBNETTING</text>
+<text x="450" y="162" font-size="17" class="dim" text-anchor="middle">See the network behind the address</text>
+<path d="M270 196H630" stroke="#30363d" stroke-width="4"/><path class="bar" d="M270 196H540" stroke="#39c5cf" stroke-width="4"/>
+<text x="405" y="220" font-size="13" class="b" fill="#39c5cf" style="fill:#39c5cf" text-anchor="middle">192.168.1</text>
+<text x="585" y="220" font-size="13" class="dim" text-anchor="middle">.0/24</text>
+</svg>
