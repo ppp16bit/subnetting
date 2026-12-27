@@ -32,6 +32,6 @@ func (m Model) workspaceHeight() int {
 	if m.height <= 0 {
 		return 24
 	}
-	footer := wrap.String("L learn  Ctrl+B bits  S subnets  X explain  ? help  Q quit · Ctrl+↑/↓ scroll", m.contentWidth())
+	footer := wrap.String(footerKeys+" · Ctrl+↑/↓ scroll", m.contentWidth())
 	return max(1, m.height-lipgloss.Height(m.topView())-lipgloss.Height(footer))
 }

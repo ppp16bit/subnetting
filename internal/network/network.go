@@ -66,7 +66,14 @@ func CalculateNetwork(prefix netip.Prefix) (*NetworkInfo, error) {
 			mask[bit/8] |= 1 << uint(7-bit%8)
 		}
 		v4 := &SubnetInfo{IP: input.String(), CIDR: prefix.Bits(), Mask: netip.AddrFrom4(mask).String(), Network: info.First.String(), Broadcast: last.String(), FirstUsable: "N/A", LastUsable: "N/A"}
-		if prefix.Bits() <= 30 {
+		switch bits := prefix.Bits(); {
+		case bits == 32: // A single host route.
+			v4.Broadcast, v4.UsableHosts = "N/A", 1
+			v4.FirstUsable, v4.LastUsable = input.String(), input.String()
+		case bits == 31: // Point-to-point link: both addresses are usable (RFC 3021).
+			v4.Broadcast, v4.UsableHosts = "N/A", 2
+			v4.FirstUsable, v4.LastUsable = info.First.String(), last.String()
+		default:
 			v4.UsableHosts = info.AddressCount().Uint64() - 2
 			v4.FirstUsable, v4.LastUsable = info.First.Next().String(), last.Prev().String()
 		}
@@ -75,8 +82,8 @@ func CalculateNetwork(prefix netip.Prefix) (*NetworkInfo, error) {
 	return info, nil
 }
 
-func addrNumber(addr netip.Addr) *big.Int { 
-	return new(big.Int).SetBytes(addr.AsSlice()) 
+func addrNumber(addr netip.Addr) *big.Int {
+	return new(big.Int).SetBytes(addr.AsSlice())
 }
 
 func numberAddr(value *big.Int, bits int) netip.Addr {

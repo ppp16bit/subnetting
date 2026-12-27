@@ -2,6 +2,8 @@ package ui
 
 import (
 	"fmt"
+	"net/netip"
+	"strconv"
 	"strings"
 
 	"github.com/charmbracelet/lipgloss"
@@ -27,7 +29,7 @@ func renderIPv4Result(styles styleSet, r *network.SubnetInfo, width int) string 
 		{label: "PROVIDED IP", value: r.IP},
 		{label: "PREFIX", value: fmt.Sprintf("/%d", r.CIDR)},
 		{label: "SUBNET MASK", value: r.Mask},
-		{label: "USABLE HOSTS", value: formatNumber(r.UsableHosts)},
+		{label: "USABLE HOSTS", value: formatDecimal(strconv.FormatUint(r.UsableHosts, 10))},
 		{label: "NETWORK", value: r.Network},
 		{label: "BROADCAST", value: r.Broadcast},
 		{label: "FIRST USABLE", value: r.FirstUsable},
@@ -35,7 +37,7 @@ func renderIPv4Result(styles styleSet, r *network.SubnetInfo, width int) string 
 	}
 
 	grid := renderStatGrid(styles, stats, innerWidth, width >= 62)
-	content := lipgloss.JoinVertical(lipgloss.Left, heading, "", grid)
+	content := lipgloss.JoinVertical(lipgloss.Left, heading, renderPrefixBar(styles, r.CIDR, 32, innerWidth), grid)
 	return renderFrame(styles.resultPanelStyle, width, content)
 }
 
@@ -89,22 +91,34 @@ func renderStat(styles styleSet, item stat, width int) string {
 	return renderFrame(styles.statStyle, width, content)
 }
 
+// renderPrefixBar shows how the prefix divides the address between network
+// bits and the remaining bits.
+func renderPrefixBar(styles styleSet, prefix, total, width int) string {
+	filled := (prefix*width + total/2) / total
+	return styles.binaryNetworkStyle.Render(strings.Repeat("━", filled)) +
+		styles.binaryHostStyle.Render(strings.Repeat("─", width-filled))
+}
+
 func renderResult(styles styleSet, n *network.NetworkInfo, width int) string {
+	return renderResultWith(styles, n, width, netip.Addr.String)
+}
+
+func renderResultWith(styles styleSet, n *network.NetworkInfo, width int, address func(netip.Addr) string) string {
 	if n.IPv4 != nil {
 		return renderIPv4Result(styles, n.IPv4, width)
 	}
 	stats := []stat{
-		{"PROVIDED IP", n.Input.String()},
+		{"PROVIDED IP", address(n.Input)},
 		{"PREFIX", fmt.Sprintf("/%d", n.Prefix.Bits())},
-		{"NETWORK", fmt.Sprintf("%s/%d", n.First.String(), n.Prefix.Bits())},
+		{"NETWORK", fmt.Sprintf("%s/%d", address(n.First), n.Prefix.Bits())},
 		{"TOTAL ADDRESSES", formatDecimal(n.AddressCount().String())},
-		{"FIRST ADDRESS", n.First.String()},
-		{"LAST ADDRESS", n.Last.String()},
+		{"FIRST ADDRESS", address(n.First)},
+		{"LAST ADDRESS", address(n.Last)},
 	}
 	inner := max(1, width-styles.resultPanelStyle.GetHorizontalFrameSize())
 	grid := renderStatGrid(styles, stats, inner, width >= 100)
 	return renderFrame(styles.resultPanelStyle, width, lipgloss.JoinVertical(lipgloss.Left,
-		styles.eyebrowStyle.Render("NETWORK DETAILS · IPv6"), "", grid))
+		styles.eyebrowStyle.Render("NETWORK DETAILS · IPv6"), renderPrefixBar(styles, n.Prefix.Bits(), 128, inner), grid))
 }
 
 func formatDecimal(raw string) string {

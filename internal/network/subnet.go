@@ -1,11 +1,8 @@
 package network
 
 import (
-	"errors"
 	"fmt"
 	"net"
-	"net/netip"
-	"strconv"
 	"strings"
 )
 
@@ -28,49 +25,6 @@ type LearningInfo struct {
 	SubnetStarts     []int
 	BlockStart       int
 	BlockEnd         int
-}
-
-func ParseInput(input string) (net.IP, int, error) {
-	parts := strings.Split(input, "/")
-	if len(parts) != 2 {
-		return nil, 0, errors.New("expected format: IP/CIDR")
-	}
-
-	ip := net.ParseIP(parts[0])
-	if ip == nil {
-		return nil, 0, fmt.Errorf("invalid IP address %s", parts[0])
-	}
-
-	ip = ip.To4()
-	if ip == nil {
-		return nil, 0, errors.New("only IPv4 addresses are supported")
-	}
-
-	cidr, err := strconv.Atoi(parts[1])
-	if err != nil || cidr < 0 || cidr > 32 {
-		return nil, 0, errors.New("CIDR must be an int between 0 and 32")
-	}
-	return ip, cidr, nil
-}
-
-func Calculate(ip net.IP, cidr int) *SubnetInfo {
-	addr, ok := netip.AddrFromSlice(ip)
-	if !ok || !addr.Unmap().Is4() {
-		return nil
-	}
-	info, err := CalculateNetwork(netip.PrefixFrom(addr.Unmap(), cidr))
-	if err != nil {
-		return nil
-	}
-	return info.IPv4
-}
-
-func ParseAndCalculate(input string) (*SubnetInfo, error) {
-	ip, cidr, err := ParseInput(input)
-	if err != nil {
-		return nil, err
-	}
-	return Calculate(ip, cidr), nil
 }
 
 func Explain(info *SubnetInfo) LearningInfo {
